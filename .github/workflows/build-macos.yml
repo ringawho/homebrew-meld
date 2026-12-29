@@ -27,8 +27,8 @@ on:
     tags:
       - "v*"
   schedule:
-    # Check for new upstream releases once per day (02:23 UTC).
-    - cron: "23 2 * * *"
+    # Check for new upstream releases once per week (Monday 02:23 UTC).
+    - cron: "23 2 * * 1"
 
 permissions:
   contents: write
