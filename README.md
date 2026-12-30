@@ -11,14 +11,15 @@ Builds upstream [Meld](https://gitlab.gnome.org/GNOME/meld) for macOS (Apple Sil
 
 ```bash
 brew tap ringawho/meld
-brew install --cask --no-quarantine ringawho/meld/meld-macos
+brew trust ringawho/meld
+brew install --cask ringawho/meld/meld-macos
 ```
 
 The cask installs the Apple Silicon (`arm64`) app directly from this repository's GitHub Releases. It requires macOS 15 Sequoia or later. To upgrade later:
 
 ```bash
 brew update
-brew upgrade --cask --no-quarantine meld-macos
+brew upgrade --cask meld-macos
 ```
 
 To uninstall:
@@ -27,7 +28,7 @@ To uninstall:
 brew uninstall --cask meld-macos
 ```
 
-> **Unsigned build:** This build is ad-hoc signed rather than Apple-notarized. You can either pass `--no-quarantine` to `brew install` / `brew upgrade` as shown above, or remove the quarantine attribute manually after installation:
+> **Unsigned build:** This build is ad-hoc signed rather than Apple-notarized. Before the first launch (or after upgrading), remove the quarantine attribute:
 >
 > ```bash
 > xattr -r -d com.apple.quarantine /Applications/Meld.app
